@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import Layout from './components/layout/Layout';
 import InitialWelcome from './components/InitialWelcome';
+import ErrorBoundary from './components/ErrorBoundary';
 
 function App() {
   const [showMainApp, setShowMainApp] = useState(false);
@@ -10,10 +11,18 @@ function App() {
   };
 
   if (!showMainApp) {
-    return <InitialWelcome onGetStarted={handleGetStarted} />;
+    return (
+      <ErrorBoundary>
+        <InitialWelcome onGetStarted={handleGetStarted} />
+      </ErrorBoundary>
+    );
   }
 
-  return <Layout />;
+  return (
+    <ErrorBoundary>
+      <Layout />
+    </ErrorBoundary>
+  );
 }
 
 export default App;

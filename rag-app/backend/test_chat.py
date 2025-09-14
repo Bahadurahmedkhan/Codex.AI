@@ -13,32 +13,46 @@ def test_llm_directly():
     """Test LLM directly"""
     print("=== Testing LLM Directly ===")
     
-    # Try different models
+    # Try different models (prioritizing FLAN-T5 with correct task type)
     models_to_try = [
-        "microsoft/DialoGPT-medium",
-        "gpt2",
-        "distilgpt2",
-        "facebook/blenderbot-400M-distill"
+        ("google/flan-t5-base", "text2text-generation"),
+        ("gpt2", "text-generation"),
+        ("distilgpt2", "text-generation")
     ]
     
-    for model in models_to_try:
+    for model_info in models_to_try:
         try:
             from langchain_huggingface import HuggingFaceEndpoint
             
-            print(f"Trying model: {model}")
-            llm = HuggingFaceEndpoint(
-                repo_id=model,
-                temperature=0.7,
-                max_new_tokens=100,
-                huggingfacehub_api_token=os.getenv("HUGGINGFACEHUB_API_TOKEN")
-            )
+            model_name, task_type = model_info
+            print(f"Trying model: {model_name} with task: {task_type}")
+            
+            # Configure parameters based on model type
+            if model_name == "google/flan-t5-base":
+                llm = HuggingFaceEndpoint(
+                    repo_id=model_name,
+                    task=task_type,
+                    temperature=0.3,
+                    max_new_tokens=150,
+                    huggingfacehub_api_token=os.getenv("HUGGINGFACEHUB_API_TOKEN")
+                )
+            else:
+                llm = HuggingFaceEndpoint(
+                    repo_id=model_name,
+                    task=task_type,
+                    temperature=0.7,
+                    max_new_tokens=100,
+                    huggingfacehub_api_token=os.getenv("HUGGINGFACEHUB_API_TOKEN")
+                )
             
             # Test a simple query
             response = llm.invoke("Hello")
-            print(f"✅ LLM Response with {model}: {response}")
-            return True, model
+            print(f"✅ LLM Response with {model_name}: {response}")
+            return True, model_name
         except Exception as e:
-            print(f"❌ Model {model} failed: {e}")
+            print(f"❌ Model {model_name} failed: {str(e)}")
+            import traceback
+            print(f"   Full error: {traceback.format_exc()}")
             continue
     
     return False, None
@@ -70,9 +84,10 @@ def test_simple_qa():
         from langchain_huggingface import HuggingFaceEndpoint
         
         llm = HuggingFaceEndpoint(
-            repo_id="mistralai/Mixtral-8x7B-Instruct-v0.1",
-            temperature=0.5,
-            max_new_tokens=512,
+            repo_id="google/flan-t5-base",
+            task="text2text-generation",
+            temperature=0.3,
+            max_new_tokens=150,
             huggingfacehub_api_token=os.getenv("HUGGINGFACEHUB_API_TOKEN")
         )
         
@@ -81,7 +96,9 @@ def test_simple_qa():
         print(f"✅ Simple QA Response: {response}")
         return True
     except Exception as e:
-        print(f"❌ Simple QA Error: {e}")
+        print(f"❌ Simple QA Error: {str(e)}")
+        import traceback
+        print(f"   Full error: {traceback.format_exc()}")
         return False
 
 def main():

@@ -1,12 +1,13 @@
 import React, { useRef } from 'react';
 import { Icons } from './ui/Icons.jsx';
 import Button from './ui/Button.jsx';
+import ErrorMessage from './ErrorMessage.jsx';
 
 /**
  * FileUpload component handles the UI for selecting and processing a document.
  * It receives state and handler functions as props from its parent (Layout).
  */
-const FileUpload = ({ appState, fileName, errorMessage, onFileChange, onProcessDocument }) => {
+const FileUpload = ({ appState, fileName, errorMessage, onFileChange, onProcessDocument, isLoading = false }) => {
     const fileInputRef = useRef(null);
 
     const getStatusInfo = () => {
@@ -47,9 +48,11 @@ const FileUpload = ({ appState, fileName, errorMessage, onFileChange, onProcessD
 
             {/* Error message display */}
             {errorMessage && (
-                <div className="p-3 rounded-md bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800">
-                    <p className="text-sm text-red-600 dark:text-red-400">{errorMessage}</p>
-                </div>
+                <ErrorMessage 
+                    error={errorMessage} 
+                    variant="server"
+                    onDismiss={() => {}} // Could add dismiss functionality if needed
+                />
             )}
 
             <div className="flex gap-2">
@@ -59,9 +62,9 @@ const FileUpload = ({ appState, fileName, errorMessage, onFileChange, onProcessD
                 <Button 
                     className="w-full"
                     onClick={onProcessDocument}
-                    disabled={!fileName || appState === 'processing' || appState === 'ready'}
+                    disabled={!fileName || appState === 'processing' || appState === 'ready' || isLoading}
                 >
-                    {appState === 'processing' ? <Icons.spinner className="h-4 w-4"/> : 'Process'}
+                    {appState === 'processing' || isLoading ? <Icons.spinner className="h-4 w-4"/> : 'Process'}
                 </Button>
             </div>
         </div>
