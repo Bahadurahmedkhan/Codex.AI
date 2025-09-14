@@ -1,0 +1,184 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Define CSS variables for our color palette FIRST, before Tailwind */
+:root {
+  /* Light Theme Colors - Off-white and Blue combination (matching welcome page) */
+  --background: 0 0% 98% !important; /* Slightly darker white (off-white) */
+  --foreground: 0 0% 20% !important; /* Dark grey text */
+  
+  --card: 0 0% 99% !important; /* Very light off-white */
+  --card-foreground: 0 0% 20% !important;
+
+  --primary: 201 100% 45% !important; /* Blue #039BE5 */
+  --primary-foreground: 0 0% 100% !important; /* White */
+  
+  --secondary: 0 0% 94% !important; /* Light grey */
+  --secondary-foreground: 0 0% 20% !important;
+
+  --muted: 0 0% 94% !important; /* Light grey */
+  --muted-foreground: 0 0% 50% !important;
+
+  --border: 0 0% 88% !important; /* Medium light grey */
+  --input: 0 0% 94% !important; /* Light grey */
+  --ring: 201 100% 45% !important; /* Blue #039BE5 */
+  
+  --accent: 201 100% 45% !important; /* Blue #039BE5 */
+  --accent-foreground: 0 0% 100% !important; /* White */
+}
+
+.dark {
+  /* Dark Theme Colors - Blue and Yellow combination (matching welcome page) */
+  --background: 200 15% 15% !important; /* Dark blue-grey #263238 */
+  --foreground: 0 0% 95% !important; /* White text */
+  
+  --card: 200 15% 18% !important; /* Slightly lighter dark blue-grey */
+  --card-foreground: 0 0% 95% !important;
+
+  --primary: 201 100% 45% !important; /* Blue #039BE5 */
+  --primary-foreground: 0 0% 100% !important; /* White */
+  
+  --secondary: 200 15% 25% !important; /* Medium blue-grey */
+  --secondary-foreground: 0 0% 95% !important;
+
+  --muted: 200 15% 25% !important; /* Medium blue-grey */
+  --muted-foreground: 0 0% 70% !important;
+  
+  --border: 200 15% 25% !important; /* Medium blue-grey */
+  --input: 200 15% 25% !important; /* Medium blue-grey */
+  --ring: 201 100% 45% !important; /* Blue #039BE5 */
+  
+  --accent: 45 100% 55% !important; /* Yellow #FFCA28 */
+  --accent-foreground: 0 0% 20% !important; /* Dark text for yellow */
+}
+
+/* Apply Tailwind's base, components, and utilities styles AFTER our variables */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Apply base background and text color to the body */
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
+
+/* Custom components */
+@layer components {
+  .card {
+    @apply bg-card text-card-foreground border border-border rounded-xl shadow-sm;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    @apply shadow-lg;
+    transform: translateY(-2px);
+  }
+
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-lg font-semibold;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    @apply bg-primary/90;
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-60 cursor-not-allowed;
+    transform: none;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground border border-border px-6 py-3 rounded-lg font-semibold;
+    transition: all 0.3s ease;
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    @apply bg-secondary/80;
+    transform: translateY(-1px);
+  }
+
+  .input-field {
+    @apply bg-background text-foreground border-2 border-input px-4 py-3 rounded-lg;
+    transition: border-color 0.3s ease;
+  }
+
+  .input-field:focus {
+    @apply outline-none border-primary;
+  }
+
+  .input-field::placeholder {
+    @apply text-muted-foreground;
+  }
+}
+
+/* Animation utilities */
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  .spinner {
+    @apply w-5 h-5 border-2 border-muted-foreground border-t-primary rounded-full;
+    animation: spin 1s linear infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

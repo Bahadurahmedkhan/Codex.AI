@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cortex - RAG Document Assistant</title>
+    <script>
+      // Apply theme immediately to prevent flash
+      (function() {
+        const storageKey = 'cortex-app-theme';
+        const defaultTheme = 'dark';
+        const savedTheme = localStorage.getItem(storageKey) || defaultTheme;
+        const root = document.documentElement;
+        
+        root.classList.remove('light', 'dark');
+        
+        if (savedTheme === 'dark') {
+          root.classList.add('dark');
+          // Dark theme: Light black and dark grey combination
+          root.style.setProperty('--background', '0 0% 8%', 'important'); // Light black
+          root.style.setProperty('--foreground', '0 0% 95%', 'important'); // Light grey text
+          root.style.setProperty('--card', '0 0% 12%', 'important'); // Slightly lighter black
+          root.style.setProperty('--card-foreground', '0 0% 95%', 'important');
+          root.style.setProperty('--primary', '0 0% 70%', 'important'); // Light grey
+          root.style.setProperty('--primary-foreground', '0 0% 8%', 'important');
+          root.style.setProperty('--secondary', '0 0% 20%', 'important'); // Dark grey
+          root.style.setProperty('--secondary-foreground', '0 0% 95%', 'important');
+          root.style.setProperty('--muted', '0 0% 20%', 'important'); // Dark grey
+          root.style.setProperty('--muted-foreground', '0 0% 70%', 'important');
+          root.style.setProperty('--border', '0 0% 20%', 'important'); // Dark grey
+          root.style.setProperty('--input', '0 0% 20%', 'important'); // Dark grey
+          root.style.setProperty('--ring', '0 0% 70%', 'important'); // Light grey
+          root.style.setProperty('--accent', '0 0% 20%', 'important'); // Dark grey
+          root.style.setProperty('--accent-foreground', '0 0% 95%', 'important');
+        } else {
+          root.classList.add('light');
+          // Light theme: Light grey and dark grey combination
+          root.style.setProperty('--background', '0 0% 95%', 'important'); // Light grey
+          root.style.setProperty('--foreground', '0 0% 20%', 'important'); // Dark grey text
+          root.style.setProperty('--card', '0 0% 100%', 'important'); // White
+          root.style.setProperty('--card-foreground', '0 0% 20%', 'important');
+          root.style.setProperty('--primary', '0 0% 30%', 'important'); // Dark grey
+          root.style.setProperty('--primary-foreground', '0 0% 95%', 'important');
+          root.style.setProperty('--secondary', '0 0% 90%', 'important'); // Light grey
+          root.style.setProperty('--secondary-foreground', '0 0% 20%', 'important');
+          root.style.setProperty('--muted', '0 0% 90%', 'important'); // Light grey
+          root.style.setProperty('--muted-foreground', '0 0% 50%', 'important');
+          root.style.setProperty('--border', '0 0% 85%', 'important'); // Light grey
+          root.style.setProperty('--input', '0 0% 85%', 'important'); // Light grey
+          root.style.setProperty('--ring', '0 0% 30%', 'important'); // Dark grey
+          root.style.setProperty('--accent', '0 0% 90%', 'important'); // Light grey
+          root.style.setProperty('--accent-foreground', '0 0% 20%', 'important');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
